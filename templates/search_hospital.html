@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="mb-4">
+        <h2>🔍 Search Results</h2>
+        <form method="GET" action="/hospital/search" class="d-flex mt-3">
+            <input type="text" name="q" class="form-control" placeholder="Search hospitals or specialties..." value="{{ query }}">
+            <button type="submit" class="btn btn-primary ms-2">Search</button>
+        </form>
+    </div>
+
+    {% if query %}
+        {% if hospitals %}
+            <p class="text-muted mb-3">Found {{ hospitals|length }} result(s) for "<strong>{{ query }}</strong>"</p>
+            <div class="row">
+                {% for hospital in hospitals %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">{{ hospital.name }}</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-2"><strong>📍 Location:</strong> {{ hospital.location }}</p>
+                                <p class="mb-2"><strong>📞 Phone:</strong> {{ hospital.phone or 'N/A' }}</p>
+                                <p class="mb-2"><strong>📧 Email:</strong> {{ hospital.email or 'N/A' }}</p>
+                                <p class="text-muted small">{{ hospital.description[:100] if hospital.description else 'No description available' }}...</p>
+                            </div>
+                            <div class="card-footer">
+                                <a href="/hospital/{{ hospital.id }}" class="btn btn-primary btn-sm">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-warning text-center">
+                <p>No hospitals found matching "<strong>{{ query }}</strong>"</p>
+                <p class="text-muted">Try searching with different keywords or <a href="/hospitals">browse all hospitals</a></p>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="alert alert-info text-center">
+            <p>Use the search box above to find hospitals by name, location, or medical specialty.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>🏥 Hospital Directory</h2>
+        </div>
+        <div class="col-md-4">
+            <form method="GET" action="/hospital/search" class="d-flex">
+                <input type="text" name="q" class="form-control" placeholder="Search hospitals or specialties...">
+                <button type="submit" class="btn btn-primary ms-2">Search</button>
+            </form>
+        </div>
+    </div>
+
+    {% if hospitals %}
+        <div class="row">
+            {% for hospital in hospitals %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">{{ hospital.name }}</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2"><strong>📍 Location:</strong> {{ hospital.location }}</p>
+                            <p class="mb-2"><strong>📞 Phone:</strong> {{ hospital.phone or 'N/A' }}</p>
+                            <p class="mb-2"><strong>📧 Email:</strong> {{ hospital.email or 'N/A' }}</p>
+                            {% if hospital.website %}
+                                <p class="mb-2"><strong>🌐 Website:</strong> <a href="{{ hospital.website }}" target="_blank">{{ hospital.website }}</a></p>
+                            {% endif %}
+                            <p class="text-muted small">{{ hospital.description[:100] if hospital.description else 'No description available' }}...</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/hospital/{{ hospital.id }}" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            <p>No hospitals found. Check back soon!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

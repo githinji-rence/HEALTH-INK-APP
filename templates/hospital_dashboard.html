@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    {% if hospital %}
+        <h2 class="mb-4">🏥 Hospital Dashboard - {{ hospital.name }}</h2>
+        
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Hospital Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Name:</strong>
+                                <p>{{ hospital.name }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Location:</strong>
+                                <p>{{ hospital.location }}</p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Phone:</strong>
+                                <p>{{ hospital.phone or 'N/A' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Email:</strong>
+                                <p>{{ hospital.email or 'N/A' }}</p>
+                            </div>
+                        </div>
+                        <div>
+                            <strong>Description:</strong>
+                            <p>{{ hospital.description or 'No description provided' }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Medical Specializations</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if hospital.specializations %}
+                            <div class="list-group">
+                                {% for spec in hospital.specializations %}
+                                    <div class="list-group-item">
+                                        <h6 class="text-primary">{{ spec.specialty }}</h6>
+                                        <p class="mb-0 text-muted small">{{ spec.description or 'No description' }}</p>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text-muted">No specializations added yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <a href="/hospital/{{ hospital.id }}/specialization/add" class="btn btn-success w-100 mb-2">➕ Add Specialization</a>
+                        <a href="/hospital/{{ hospital.id }}" class="btn btn-info w-100 mb-2">👁️ View Public Profile</a>
+                        <a href="/hospitals" class="btn btn-primary w-100">🏥 All Hospitals</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            <p>You haven't registered a hospital yet. <a href="/hospital/register">Register your hospital</a></p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

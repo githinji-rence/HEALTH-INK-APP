@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">👤 Patient Dashboard - {{ current_user.username }}</h2>
+    
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Your Health Records</h5>
+                </div>
+                <div class="card-body">
+                    {% if records %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Title</th>
+                                        <th>Hospital</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for record in records %}
+                                        <tr>
+                                            <td><span class="badge bg-info">{{ record.record_type }}</span></td>
+                                            <td>{{ record.title }}</td>
+                                            <td>{{ record.hospital_name or 'N/A' }}</td>
+                                            <td>{{ record.date_recorded.strftime('%Y-%m-%d') }}</td>
+                                            <td>
+                                                <a href="/health-records/{{ record.id }}/view" class="btn btn-sm btn-info">View</a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No health records yet. <a href="/health-records/add">Add your first record</a></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/health-records/add" class="btn btn-success w-100 mb-2">➕ Add Health Record</a>
+                    <a href="/hospitals" class="btn btn-info w-100 mb-2">🏥 Find Hospitals</a>
+                    <a href="/hospital/search" class="btn btn-warning w-100">🔍 Search Specializations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
